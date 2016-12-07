@@ -1,6 +1,6 @@
 # Refresh Tokens
 
-  > I'm not getting refresh_token from token_endpoint grant_type=authorization_code response, why?  
+  > I'm not getting refresh_token from token_endpoint grant_type=authorization_code responses, why?  
 
 Do you support offline_access scope and consent prompt?
 
