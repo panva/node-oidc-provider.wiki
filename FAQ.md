@@ -2,7 +2,7 @@
 
   > I'm not getting refresh_token from token_endpoint grant_type=authorization_code responses, why?  
 
-Do you support offline_access scope and consent prompt?
+Do you support offline_access scope and consent prompt? Did the client request them in the authentication request?
 
   > Yeah, still no refresh_token  
 
