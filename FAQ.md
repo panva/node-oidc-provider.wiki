@@ -8,7 +8,9 @@ Do you support offline_access scope and consent prompt? Did the client request t
 
 Does the client have grant_type=refresh_token configured?
 
-  > Aaaah, that was it. (or one of the above if you follow [Core 1.0#OfflineAccess](http://openid.net/specs/openid-connect-core-1_0.html#OfflineAccess))
+  > Aaaah, that was it. (or one of the above if you follow [Core 1.0#OfflineAccess](http://openid.net/specs/openid-connect-core-1_0.html#OfflineAccess))  
+  
+***
 
   > The Authorization Server MAY grant Refresh Tokens in other contexts that are beyond the scope of this specification. How about that?
 
