@@ -6,7 +6,7 @@
 - better test structure
 
 **planned breaking changes**
-- uses koa@2.x
+- uses `koa@2.x`
 - default acrValues are empty
 - adapter moves to initialize and must resolve when connected
 - interactionUrl must be provided when devInteractions are disabled
