@@ -14,6 +14,7 @@
 - configurable helpers get the same signature `(ctx, ...params)`, no next when possible
 - configuration options move to snake_case, so do model properties
 - OAuth 2.0 Authorization Server Metadata
+  - /.well-known/oauth-authorization-server returns discovery too
   - revocation and introspection endpoints loose the token_ prefix in discovery
   - revocation and introspection get endpoint specific client auth metadata
   - revocation and introspection get endpoint specific discovery auth metadata
