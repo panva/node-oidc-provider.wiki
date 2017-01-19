@@ -6,6 +6,7 @@
 - better test structure
 
 **planned breaking changes**
+- get set kind of configuration interface (like expressjs)
 - uses `koa@2.x`
 - default acrValues are empty
 - adapter moves to initialize and must resolve when connected
