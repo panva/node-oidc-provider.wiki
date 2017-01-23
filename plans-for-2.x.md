@@ -6,6 +6,7 @@
 - better test structure
 
 **planned breaking changes**
+- unified internal entity format (tokens, sessions)
 - get set kind of configuration interface (like expressjs)
 - uses `koa@2.x`
 - default acrValues are empty
