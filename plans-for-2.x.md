@@ -16,8 +16,3 @@
 - configurable helpers get the same signature `(ctx, ...params)`, no next when possible
 - configuration options move to snake_case, so do model properties
 - default account stub includes all suggested claims and the default claims config maps all of them to supported scopes
-- OAuth 2.0 Authorization Server Metadata
-  - /.well-known/oauth-authorization-server returns discovery too
-  - revocation and introspection endpoints loose the token_ prefixed values in discovery
-  - revocation and introspection get endpoint specific client auth metadata
-  - revocation and introspection get endpoint specific discovery auth metadata
