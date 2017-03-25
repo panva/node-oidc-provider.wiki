@@ -14,5 +14,5 @@
 - [ ] interactionUrl must be provided when devInteractions are disabled
 - [ ] postLogoutRedirectUri config option moves under sessionManagement and must be provided
 - [x] configurable helpers get the same signature `(ctx, ...params)`
-- ~configuration options move to snake_case, so do model properties~
+- ~configuration options move to snake_case, so do model properties~, scraped for 3.0
 - ~default account stub includes all suggested claims and the default claims config maps all of them to supported scopes~
