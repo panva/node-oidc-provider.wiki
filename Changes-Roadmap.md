@@ -4,6 +4,7 @@
 - [x] koa@latest hits 2.x
 
 **planned breaking changes**
+- 
 - [x] uses `koa@2.x` async function middlewares
 - [x] default acrValues are empty
 - [ ] adapter moves to initialize and must resolve when connected
@@ -25,7 +26,7 @@
 - session management enabled by default
 - backchannel, frontchannel enabled by default
 - oauth-native-apps enabled by default
-- unified internal entity format (tokens, sessions)
+- unified internal entity format (tokens, sessions), _Q: integrity not needed anymore_
 - get/set/enable/disable kind of configuration interface
 - configuration options move to snake_case, so do model properties
 - no initialize needed anymore
