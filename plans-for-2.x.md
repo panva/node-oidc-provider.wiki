@@ -15,4 +15,4 @@
 - postLogoutRedirectUri config option moves under sessionManagement and must be provided
 - configurable helpers get the same signature `(ctx, ...params)`, no next when possible
 - ~configuration options move to snake_case, so do model properties~
-- default account stub includes all suggested claims and the default claims config maps all of them to supported scopes
+- ~default account stub includes all suggested claims and the default claims config maps all of them to supported scopes~
