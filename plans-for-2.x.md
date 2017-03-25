@@ -1,6 +1,6 @@
 **release when**
-- [ ] async/await hits stable node without a flag
-- [ ] koa@latest hits 2.x
+- [x] async/await hits stable node without a flag
+- [x] koa@latest hits 2.x
 
 **internally**
 - ~better test structure~
@@ -8,8 +8,8 @@
 **planned breaking changes**
 - ~unified internal entity format (tokens, sessions)~
 - ~get set kind of configuration interface (like expressjs)~
-- [ ] uses `koa@2.x`
-- [ ] default acrValues are empty
+- [x] uses `koa@2.x`
+- [x] default acrValues are empty
 - [ ] adapter moves to initialize and must resolve when connected
 - [ ] interactionUrl must be provided when devInteractions are disabled
 - [ ] postLogoutRedirectUri config option moves under sessionManagement and must be provided
