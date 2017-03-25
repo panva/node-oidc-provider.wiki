@@ -1,3 +1,12 @@
+## feature requests / help appreciated
+- [ ] interaction request and result backend
+  - cookie as the current interaction backend
+  - new interaction backend: adapter
+  - new interaction backends: query and fragment
+- [ ] JWT Bearer tokens
+- [ ] [Front-Channel Logout](http://openid.net/specs/openid-connect-frontchannel-1_0.html) support
+- [ ] [Device Flow](https://tools.ietf.org/html/draft-ietf-oauth-device-flow) support
+
 ## 2.x
 **release when**
 - [x] async/await hits stable node without a flag
@@ -16,7 +25,7 @@
 ## 3.x
 **release when**
 - [ ] oauth-native-apps out of draft stage
-- [ ] session management, front and backchannel out of draft stage
+- [ ] session management, backchannel out of draft stage
 
 **internally**
 - better test structure, jest?
@@ -24,7 +33,7 @@
 
 **planned breaking changes**
 - session management enabled by default
-- backchannel, frontchannel enabled by default
+- backchannel enabled by default
 - oauth-native-apps enabled by default
 - unified internal entity format (tokens, sessions), _Q: integrity not needed anymore_
 - get/set/enable/disable kind of configuration interface
