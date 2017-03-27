@@ -1,4 +1,5 @@
 ## feature requests / help appreciated
+- [ ] return session via helper (similar to interaction details)
 - [ ] interaction request and result backend
   - cookie as the current interaction backend
   - new interaction backend: adapter
