@@ -17,8 +17,7 @@
 - [x] uses `koa@2.x` async function middlewares
 - [x] default acrValues are empty
 - [ ] adapter moves to initialize and must resolve when connected
-- [ ] interactionUrl must be provided when devInteractions are disabled
-- [ ] postLogoutRedirectUri an awaited helper instead of a string
+- [x] postLogoutRedirectUri an awaited helper instead of a string
 - [x] configurable helpers get the same signature `(ctx, ...params)`
 - ~default account stub includes all suggested claims and the default claims config maps all of them to supported scopes~
 
