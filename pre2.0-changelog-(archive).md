@@ -1,0 +1,150 @@
+
+
+## ^1.0.0
+### 1.15.x
+- fixed PBES2 encryption to use client_secret derived symmetrical key instead of its full octet value
+- removed bugged and never previously working `A(128|192|256)GCMKW` symmetrical encryption algs
+- fixed clients schema validation for clients with custom ROPC grant and refresh
+- fixed JWT signing of utf8 containing input
+- fixed subsequent refresh token refresh with pkce.skipClientAuth = true
+- fixed revocation response body to be empty
+- fixed revocation response when invalid inputs occur, unsupported_token_type may not happen since
+  token type support for revocation does not support defining which tokens are supported and which
+  arent
+- Native Apps BCP draft reference updated, no change in implementation
+- allow introspection and revocation w/o auth for native clients when pkce.skipClientAuth is enabled
+- fixed client post_logout_redirect_uris validation to allow all urls
+- fixed token_endpoint_auth_method=none to how it should be (skip auth instead of forbid use)
+- fixed a 500 from token_endpoint when a valid(whitelisted) but invalid(d'oh) grant_type=implicit
+  is submitted
+- bumped node-jose dependency to avoid github tar.gz dependencies
+- fix: allow id_token_signed_response_alg=none for code+token response_type
+- fixed the provider removing middlewares from an upstream app (mounted case scenario)
+- redone client validations concerning response_types, grant_types and redirect_uris to allow niche
+  client setups (i.e. custom or client_credential grant only)
+- bumped minimum node-jose version to cover http://blog.intothesymmetry.com/2017/03/critical-vulnerability-in-json-web.html
+- fixed full logout sessions still being upserted after their removal
+- fixed partial logout sessions still having the logout details
+- fix: 'none' token_endpoint_auth_method clients can still use code flow with PKCE.
+- Native Apps BCP draft updated from draft07 to draft09 (custom uri schemes not containing a period character (".") will be rejected)
+
+### 1.14.x
+- backwards compatible default-on pkce feature flag added so now pkce support can be disabled
+- forcedForNative flag for pkce added to force native clients using hybrid or code flow to use pkce
+- skipClientAuth flag for pkce added to allow skipping basic or post client auth for `authorization_code`
+  and `refresh_token` grants (to be in line with default AppAuth sdk behavior)
+- loosened code flow only web clients redirect_uris restriction
+- removed cookies dependency
+- locked dependencies below semver >= 1.0.0 with ~ instead of ^
+
+### 1.13.x
+- added `end_session.success` event
+- added a warning for detected untrusted `x-forwarded-*` headers
+
+### 1.12.x
+- fixed request parameter containing claims parameter being an object (#78)
+- Added a detection of session management cookies being blocked as a result of a user-agent optout
+  and added appropriate handling to mitigate resulting incorrect `changed` states
+
+### 1.11.x
+- Updated implementation of Back-Channel Logout from draft03 to draft04
+  - Logout Token's event claim is now an object with `http://schemas.openid.net/event/backchannel-logout`
+    as a member name.
+- Session Management and Native Apps BCP draft references updated, no change in implementations
+
+### 1.10.x
+- fixed state parameter pass-through for Session Management end_session endpoint
+- fixed expected aud value in private_key_jwt and client_secret_jwt client authentication
+  for introspection_endpoint and revocation_endpoint
+- added the option to change used cookie names
+- fixed cleanup of OP cookies after interaction and logout
+- fixed logout form action in mounted OP scenarios
+
+### 1.9.x
+- fixed discovery `token_introspection_endpoint (kept until 2.0) -> introspection_endpoint (added)`
+- fixed discovery `token_revocation_endpoint (kept until 2.0) -> revocation_endpoint (added)`
+- fixed default response mode for `token` response_type to be also `fragment`
+- added missing discovery `code_challenge_methods_supported`
+- ensure x-frame-options and content-security-policy headers from tools like helmet do not interfere
+  with `check_session_iframe`, see options to disable the behavior if you know what you're actually
+  doing with those headers
+- fixed client validation not checking `token_endpoint_auth_signing_alg` values
+
+### 1.8.x
+- fixed unchanged interactionUrl with devInteractions disabled
+- fixed Client#find to always load a freshly stored client in dynamic registration reads and updates
+- fixed unchanged interactionUrl in mounted OP scenarios
+- fixed scenarios where oidc-provider is mounted in an express application
+- documented recommended mounting approach for both koa and express
+- added registration feature option to overwrite the generated client_id format
+- added `refreshTokenRotation` configuration option, default 'none', optional 'rotateAndConsume'
+- added `provider.Client.cacheClear()` method to allow wiping the internal client cache programmatically
+
+### 1.7.x
+- Added new interaction helpers `provider#interactionDetails` and `provider#interactionFinished`
+- Deprecated `provider#resume` in favor of the new helper
+- Added Fine-tuning supported algorithms
+- Moved final interaction check to configuration to allow for it's customization
+- Fixed removing of acr from claims_supported when passed an empty array in configuration
+
+### 1.6.x
+- Deprecated `require('oidc-provider').Provider` export in favor of just `require('oidc-provider')`
+- Added presence and format validations for the Provider constructor Issuer Identifier parameter
+
+### 1.5.x
+- fixed www-authenticate header value for html rendered userinfo unauthorized
+- fixed a 500 Server Error case on end_session when no `_state` cookies were matched
+- added debugging utility via [debug][debug-link]
+
+### 1.4.x
+- fixed an issue for provider instances with upstream already parsing the request body
+- fixed custom uri scheme native clients hostname validations
+- added optional support for [OAuth 2.0 for Native Apps BCP - draft 06](https://tools.ietf.org/html/draft-ietf-oauth-native-apps-06)
+  - enable with configuration `features.oauthNativeApps = true`;
+- offline_access scope is now ignored when consent prompt is missing instead of being rejected as invalid_request
+- unrecognized authentication requests scopes are now ignored instead of being rejected as invalid_request
+- renamed the refreshToken feature flag to a more appropriate alwaysIssueRefresh
+
+### 1.3.x
+- added optional Registration Access Token rotation strategy for Dynamic Client Registration Management Protocol
+- added request ctx bind to findById
+
+### 1.2.x
+- account's `#claims()` can now return a promise
+- when acrValues passed in are empty the claim is not published as supported, the neither is
+  acr_values_supported as it would be an empty array anyway
+
+### 1.1.x
+- resolved #37 - authorization endpoint can now be configured with additional whitelisted parameters
+- amr claim handling (similar to acr)
+- defining custom claims with a new array syntax (in addition, prev. syntax still works)
+- scope names from claims are automatically added to the published scopes_supported list
+
+### 1.0.x
+- fixes #36 - devInteractions feature rendering when mounted
+- ensure server_error is emitted for actions without a specific eventName
+- Fixed acr claim behavior - only the authentication request ACR was negotiated for should have
+  higher than the fallback value
+- Fixed server_error when acr was requested via claims parameter with null value
+- Updated uuid dependency
+
+Notable changes:
+- feature flag devInteractions, enabled by default, complementing the default configuration
+  enables to experiment with just the required library, no need to clone the example anymore
+  to get working interactions
+  - a console notice is in place to let developers know the feature is enabled
+- `provider#initialize` to pass integrity and cert keystores as well as pre-set client
+  configurations
+  - removed the option to add clients programmatically during runtime (outside of dynamic
+    registration)
+- `offline_access` scope ignored for Implicit Flow (def. Core 1.0 - section Offline Access)
+- default `uniqueness` works as intended for single-process deployments
+- provider.OAuthToken deprecated in favor of provider.BaseToken
+
+Bugfixes:
+- client validation: https URI scheme only uris now validated for https scheme (initiate_login_uri,
+  sector_identifier_uri, request_uris)
+- client validation: https URI scheme is now forbidden for native clients
+- client validation: http URI scheme is now forbidden for implicit web clients
+
+[debug-link]: https://github.com/visionmedia/debug
