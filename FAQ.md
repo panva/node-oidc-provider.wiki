@@ -25,7 +25,7 @@ new Provider('https://op.example.com', {
 });
 ```
 
-# Why does my .well-known/openid-configuration link to http endpoints
+# Why does my .well-known/openid-configuration link to http endpoints instead of https endpoints
 Your provider is behind a proxy that handles SSL termination, tell your provider to trust the proxy headers. Set either your or the provider's koa app's `proxy` property.
 
 e.g. `app.proxy = true;` See http://koajs.com/#settings and the [example](https://github.com/panva/node-oidc-provider/blob/master/example/index.js).
