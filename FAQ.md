@@ -32,8 +32,23 @@ Your provider is behind a proxy that handles SSL/TLS termination, tell your prov
 
 # I'm getting an ... error
 
+## client authentication failed
+Every client is configured with one of five available [`token_endpoint_auth_method` values](http://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication) and it must strictly adhere to how that given method must be submitted. Submitting multiple means of authentication is also not possible. In past versions of oidc-provider these errors were returned to clients, in 3.x this was changed and no details are returned to the client. If you're a provider you're encouraged to set up listeners for errors (see [events.md](https://github.com/panva/node-oidc-provider/blob/master/docs/events.md)) and deliver them to client developers out-of-band, e.g. by client logs in an admin interface.
+
+```js
+function handleClientAuthErrors(err, { headers: { authorization }, oidc: { body, client } }) {
+  if (err.statusCode === 401 && err.message === 'invalid_client') {
+    // save error details out-of-bands for the client developers, `authorization`, `body`, `client`
+    // are just some details available, you can dig in ctx object for more.
+  }
+}
+provider.on('grant.error', handleClientAuthErrors);
+provider.on('introspection.error', handleClientAuthErrors);
+provider.on('revocation.error', handleClientAuthErrors);
+```
+
 ## client_id/secret must be provided in %s
-Your client is configured with one of five available [`token_endpoint_auth_method` values](http://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication). Most clients should, and the OP defaults to, `client_secret_basic`. If you're getting a similar error from `token_endpoint` responses you have to align the method used by your client and the one registered on the OP.
+Every client is configured with one of five available [`token_endpoint_auth_method` values](http://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication). Most clients should, and the OP defaults to, `client_secret_basic`. If you're getting a similar error from `token_endpoint` responses you have to align the method used by your client and the one registered on the OP.
 
 # Password Grant Type, ROPC
 Yeah, ... [#14](../issues/14), [#28](../issues/28), [Configure Custom Grant Types](https://github.com/panva/node-oidc-provider/blob/master/docs/configuration.md#custom-grant-types).
