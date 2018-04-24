@@ -38,6 +38,7 @@ Every client is configured with one of five available [`token_endpoint_auth_meth
 ```js
 function handleClientAuthErrors(err, { headers: { authorization }, oidc: { body, client } }) {
   if (err.statusCode === 401 && err.message === 'invalid_client') {
+    // console.log(err);
     // save error details out-of-bands for the client developers, `authorization`, `body`, `client`
     // are just some details available, you can dig in ctx object for more.
   }
