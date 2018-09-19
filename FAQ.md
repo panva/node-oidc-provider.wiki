@@ -50,8 +50,9 @@ provider.on('revocation.error', handleClientAuthErrors);
 
 # Password Grant Type, ROPC
 
-If you need it today something's wrong! https://www.youtube.com/watch?v=qMtYaDmhnHU
+If you need it today something's wrong! 
 
-Yeah, ... [#14](../issues/14), [#28](../issues/28), [Configure Custom Grant Types](https://github.com/panva/node-oidc-provider/blob/master/docs/configuration.md#custom-grant-types).
+- https://www.youtube.com/watch?v=qMtYaDmhnHU
+- https://www.youtube.com/watch?v=zuVuhl_Axbs
 
-ROPC falls beyond the scope of what the library can do magically on it's own having only accountId and the claims, it does not ask for an interface necessary to find an account by a username nor by validating the password digest. Custom implementation using the provided interface is simple enough if you absolutely need ROPC.
+ROPC falls beyond the scope of what the library can do magically on it's own having only accountId and the claims, it does not ask for an interface necessary to find an account by a username nor by validating the password digest. Custom implementation using the provided `registerGrantType` API is simple enough if you absolutely need ROPC.
