@@ -1,3 +1,55 @@
+# ID Token does not include claims other than sub
+
+Only response types that do not end up with an access_token (so, response_type=id_token) have end-user claims other than `sub` in their ID Tokens. This is the [Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html#ScopeClaims) spec behaviour. Read it you'll see requesting claims through the scope parameter only adds these claims to userinfo unless the response_type is `id_token` in which case they're added there. All other response types have access to an access token which return these scope-requested claims. The other option is to allow clients to request specific claims from a source they expect it in via the `claims` parameter.
+
+But, if you absolutely need to have scope-requested claims in ID Tokens you can just set a configuration `features.conformIdTokenClaims` flag to `false`.
+
+# Why does my .well-known/openid-configuration link to http endpoints instead of https endpoints?
+
+Your provider is behind a proxy that handles SSL/TLS termination, tell your provider to trust the proxy headers. More on this in [Trusting TLS offloading proxies](https://github.com/panva/node-oidc-provider/blob/master/docs/configuration.md#trusting-tls-offloading-proxies).
+
+# My client_secret with special characters is not working
+
+You're likely using client_secret_basic client authentication and the oidc-provider is actually exhibiting conform behaviour. It's likely a bug in your client software - it's not encoding the header correctly.  
+`client_secret_basic` is not 100% basic http auth, the username and password tokens are supposed to be additionally formencoded
+
+A proper way of submitting `client_id` and `client_secret` using `client_secret_basic` is `Authorization: base64(formEncode(client_id):formEncode(client_secret))` as per https://tools.ietf.org/html/rfc6749#section-2.3.1 incl. https://tools.ietf.org/html/rfc6749#appendix-B
+
+Example:
+
+```
+const client_id = 'an:identifier';
+const client_secret = 'some secure & non-standard secret';
+
+// After formencoding these two tokens
+const encoded_id = 'an%3Aidentifier';
+const encoded_secret = 'some+secure+%26+non-standard+secret';
+
+// Basic auth header format Authorization: Basic base64(encoded_id + ':' + encoded_secret)
+// Authorization: Basic YW4lM0FpZGVudGlmaWVyOnNvbWUrc2VjdXJlKyUyNitub24tc3RhbmRhcmQrc2VjcmV0
+```
+
+So essentially, your client is not submitting the client auth in a conform way and you should fix that.
+
+NB: `client_id and client_secret are not properly encoded` error means effectively the same but the provider is able to detect it.
+
+# I'm getting an client authentication failed error with no details
+
+Every client is configured with one of five available [`token_endpoint_auth_method` values](http://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication) and it must strictly adhere to how that given method must be submitted. Submitting multiple means of authentication is also not possible. In past versions of oidc-provider these errors were returned to clients, in 4.x this was changed and no details are returned to the client. If you're a provider you're encouraged to set up listeners for errors (see [events.md](https://github.com/panva/node-oidc-provider/blob/master/docs/events.md)) and deliver them to client developers out-of-band, e.g. by client logs in an admin interface.
+
+```js
+function handleClientAuthErrors(err, { headers: { authorization }, oidc: { body, client } }) {
+  if (err.statusCode === 401 && err.message === 'invalid_client') {
+    // console.log(err);
+    // save error details out-of-bands for the client developers, `authorization`, `body`, `client`
+    // are just some details available, you can dig in ctx object for more.
+  }
+}
+provider.on('grant.error', handleClientAuthErrors);
+provider.on('introspection.error', handleClientAuthErrors);
+provider.on('revocation.error', handleClientAuthErrors);
+```
+
 # Refresh Tokens
 
   > I'm not getting refresh_token from token_endpoint grant_type=authorization_code responses, why?  
@@ -23,29 +75,6 @@ new Provider('https://op.example.com', {
     alwaysIssueRefresh: true,
   }
 });
-```
-
-# Why does my .well-known/openid-configuration link to http endpoints instead of https endpoints?
-
-Your provider is behind a proxy that handles SSL/TLS termination, tell your provider to trust the proxy headers. More on this in [Trusting TLS offloading proxies](https://github.com/panva/node-oidc-provider/blob/master/docs/configuration.md#trusting-tls-offloading-proxies).
-
-
-# I'm getting an ... error
-
-## client authentication failed
-Every client is configured with one of five available [`token_endpoint_auth_method` values](http://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication) and it must strictly adhere to how that given method must be submitted. Submitting multiple means of authentication is also not possible. In past versions of oidc-provider these errors were returned to clients, in 4.x this was changed and no details are returned to the client. If you're a provider you're encouraged to set up listeners for errors (see [events.md](https://github.com/panva/node-oidc-provider/blob/master/docs/events.md)) and deliver them to client developers out-of-band, e.g. by client logs in an admin interface.
-
-```js
-function handleClientAuthErrors(err, { headers: { authorization }, oidc: { body, client } }) {
-  if (err.statusCode === 401 && err.message === 'invalid_client') {
-    // console.log(err);
-    // save error details out-of-bands for the client developers, `authorization`, `body`, `client`
-    // are just some details available, you can dig in ctx object for more.
-  }
-}
-provider.on('grant.error', handleClientAuthErrors);
-provider.on('introspection.error', handleClientAuthErrors);
-provider.on('revocation.error', handleClientAuthErrors);
 ```
 
 # Password Grant Type, ROPC
