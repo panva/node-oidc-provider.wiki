@@ -6,7 +6,7 @@ But, if you absolutely need to have scope-requested claims in ID Tokens you can 
 
 # Why does my .well-known/openid-configuration link to http endpoints instead of https endpoints?
 
-Your provider is behind a proxy that handles SSL/TLS termination, tell your provider to trust the proxy headers. More on this in [Trusting TLS offloading proxies](https://github.com/panva/node-oidc-provider/blob/master/docs/configuration.md#trusting-tls-offloading-proxies).
+Your provider is behind a proxy that handles SSL/TLS termination, tell your provider to trust the proxy headers. More on this in [Trusting TLS offloading proxies](https://github.com/panva/node-oidc-provider/tree/master/docs#trusting-tls-offloading-proxies).
 
 # My client_secret with special characters is not working
 
