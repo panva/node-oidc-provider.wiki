@@ -85,3 +85,11 @@ If you need it today something's wrong!
 - https://www.youtube.com/watch?v=zuVuhl_Axbs
 
 ROPC falls beyond the scope of what the library can do magically on it's own having only accountId and the claims, it does not ask for an interface necessary to find an account by a username nor by validating the password digest. Custom implementation using the provided `registerGrantType` API is simple enough if you absolutely need ROPC.
+
+# How to display, on the website of the OP itself, wether the user is logged-on or not
+
+```javascript
+const ctx = provider.app.createContext(req, res)
+const session = await provider.Session.get(ctx)
+const op_logged_in = !!session.account
+```
