@@ -2,7 +2,7 @@
 
 Only response types that do not end up with an access_token (so, response_type=id_token) have end-user claims other than `sub` in their ID Tokens. This is the [Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html#ScopeClaims) spec behaviour. Read it you'll see requesting claims through the scope parameter only adds these claims to userinfo unless the response_type is `id_token` in which case they're added there. All other response types have access to an access token which return these scope-requested claims. The other option is to allow clients to request specific claims from a source they expect it in via the `claims` parameter.
 
-But, if you absolutely need to have scope-requested claims in ID Tokens you can just set a configuration `features.conformIdTokenClaims` flag to `false`.
+But, if you absolutely need to have scope-requested claims in ID Tokens you can just set a configuration `conformIdTokenClaims` to `false`.
 
 # Why does my .well-known/openid-configuration link to http endpoints instead of https endpoints?
 
