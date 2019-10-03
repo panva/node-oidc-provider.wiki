@@ -66,16 +66,7 @@ Does the client have grant_type=refresh_token configured?
 
   > The Authorization Server MAY grant Refresh Tokens in other contexts that are beyond the scope of this specification. How about that?
 
-Yeah, yeah, optional feature >_ but your client still needs the grant enabled, else it can't use the token. Clients without the grant still won't receive the refresh token in their responses.
-```js
-const Provider = require('oidc-provider');
-
-new Provider('https://op.example.com', {
-  features: {
-    alwaysIssueRefresh: true,
-  }
-});
-```
+Yeah, yeah, see [configuration](https://github.com/panva/node-oidc-provider/tree/master/docs#issuerefreshtoken)
 
 # Password Grant Type, ROPC
 
